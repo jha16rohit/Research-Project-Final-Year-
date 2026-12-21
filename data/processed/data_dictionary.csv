@@ -2,8 +2,8 @@ feature,meaning
 age,age in years
 sex,"sex (1 = male, 0 = female)"
 cp,chest pain type (1 to 4)
-trestbps,resting blood pressure
-chol,serum cholesterol (0 = missing in Switzerland and part of VA)
+trestbps,"resting blood pressure (0 = missing, filled with reference median)"
+chol,"serum cholesterol (0 = missing in Switzerland and part of VA, filled with reference median)"
 fbs,fasting blood sugar above 120 (1 = yes)
 restecg,resting ECG result (0 to 2)
 thalach,maximum heart rate reached
