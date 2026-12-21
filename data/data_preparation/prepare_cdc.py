@@ -89,13 +89,22 @@ def partition_equal_size(y, kappa, rng):
 
 
 def draw_reference(manifest, counts, rng):
-    """Pick patients from each client's reference pool. counts = wanted number per client."""
+    """Pick patients from each client's reference pool. counts = wanted number per client.
+    The draw keeps each client's diabetic share (so luck cannot make a reference set
+    accidentally healthy or sick): positives and negatives are drawn separately."""
     flag = pd.Series(False, index=manifest.index)
     for c, k in enumerate(counts):
-        pool = manifest[(manifest.client == c) & (manifest.split == "reference_pool")].index
+        pool = manifest[(manifest.client == c) & (manifest.split == "reference_pool")]
         k = min(int(k), len(pool))                            # cannot take more than exist
-        if k > 0:
-            flag.loc[rng.choice(pool, size=k, replace=False)] = True
+        if k == 0:
+            continue
+        pos_idx = pool.index[pool["y"] == 1]                  # diabetic patients in the pool
+        neg_idx = pool.index[pool["y"] == 0]                  # non-diabetic patients in the pool
+        n_pos = min(int(round(k * pool["y"].mean())), len(pos_idx))   # keep the pool's share
+        n_neg = min(k - n_pos, len(neg_idx))
+        chosen = list(rng.choice(pos_idx, n_pos, replace=False)) + \
+                 list(rng.choice(neg_idx, n_neg, replace=False))
+        flag.loc[chosen] = True
     return flag
 
 

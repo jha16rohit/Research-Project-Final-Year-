@@ -15,17 +15,15 @@ import numpy as np
 import pandas as pd
 import torch
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-PROJECT_ROOT = BASE_DIR.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
 from baselines.fl_common import (ROOT, SITES, load_heart, make_model, train_local, fedavg, evaluate)
 
 SEEDS = [11, 22, 33, 44, 55]
 ROUNDS, EPOCHS, LR, BATCH = 50, 1, 0.01, 8   # all from the plan: 50 rounds, 1 local epoch, lr 0.01 (pilot start), batch 8
 
-OUT = PROJECT_ROOT / "data" / "results"
+SEEDS = [11, 22, 33, 44, 55]
+ROUNDS, EPOCHS, LR, BATCH = 50, 1, 0.01, 8
+
+OUT = ROOT / "data" / "results_v2"
 OUT.mkdir(parents=True, exist_ok=True)
 
 data, feats = load_heart()
