@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
 
-out_dir = Path(r"C:\Users\LENOVO\Desktop\FINAL YEAR\raw\cdc")
+out_dir = Path(__file__).resolve().parent.parent / "raw" / "cdc"
 out_dir.mkdir(parents=True, exist_ok=True)
 
 d = fetch_ucirepo(id=891)

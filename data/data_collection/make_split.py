@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 
 # ---------- SETTINGS (change only if the plan changes) ----------
 SEED = 2026                       # fixed seed so everyone gets the same split
-ROOT = Path(__file__).resolve().parent   # folder this script lives in
+ROOT = Path(__file__).resolve().parent.parent   # folder this script lives in
 RAW = ROOT / "raw" / "heart"      # where the 4 hospital files are
 OUT = ROOT / "processed"          # where the result is saved
 OUT.mkdir(exist_ok=True)          # create "processed" if it doesn't exist

@@ -6,9 +6,9 @@
 #        kappa = 10  -> hospitals are clearly different (non-IID)
 #   2. Give each patient a role (protected / reference / calibration / test).
 #   3. Pick three 100-patient reference sets (balanced / proportional / skewed).
-#   4. Scale the numbers using TRAINING (protected) patients only.
+#   4. Scale the numbers using the public REFERENCE POOL only.
 # Run:  python .\prepare_cdc.py
-# Output: processed\cdc_kappa100_ready.csv and processed\cdc_kappa10_ready.csv
+# Output: processed_v2\cdc_kappa100_ready.csv and processed_v2\cdc_kappa10_ready.csv
 
 from pathlib import Path
 import numpy as np
@@ -22,7 +22,7 @@ KAPPAS = [100, 10]                   # big = similar hospitals, small = differen
 TEST_FRAC, CALIB_FRAC, REF_FRAC = 0.20, 0.05, 0.05   # the rest is "protected" (training)
 REF_TOTAL = 100                      # size of each reference set
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "processed"
 OUT.mkdir(exist_ok=True)
 
@@ -112,16 +112,16 @@ for kappa in KAPPAS:
 
     # ---------- STEP 3: three reference sets of about 100 patients ----------
     balanced = np.full(N_CLIENTS, REF_TOTAL // N_CLIENTS)     # 10 from every client
-    skewed = np.full(N_CLIENTS, 5)                            # 5 from each other client ...
-    skewed[0] = 50                                            # ... and 50 from client 0
+    skewed = np.full(N_CLIENTS, 6)                            # 6 from each other client ...
+    skewed[0] = 46                                            # ... and 46 from client 0 (total 100)
     m["R1_balanced"] = draw_reference(m, balanced, rng)
-    m["R2_proportional"] = draw_reference(m, balanced, rng)   # equal sizes, so same counts as R1
+    m["R2_proportional"] = draw_reference(m, balanced, rng)   # same counts as R1: NOT a separate condition
     m["R3_skewed"] = draw_reference(m, skewed, rng)
 
-    # ---------- STEP 4: scale using protected (training) patients only ----------
-    train = m[m.split == "protected"]
+    # ---------- STEP 4: scale using the public reference pool only ----------
+    ref = m[m.split == "reference_pool"]
     for col in SCALE_COLS:
-        mean, std = train[col].mean(), train[col].std(ddof=0)
+        mean, std = ref[col].mean(), ref[col].std(ddof=0)
         m[col] = (m[col] - mean) / std
 
     keep = ["row_id", "client", "split", "y", "R1_balanced", "R2_proportional", "R3_skewed"] + FEATURES
@@ -135,4 +135,5 @@ for kappa in KAPPAS:
     print("Patients per role:", m["split"].value_counts().to_dict())
     print("Reference sets:", m[["R1_balanced", "R2_proportional", "R3_skewed"]].sum().to_dict())
     assert m["row_id"].is_unique and len(m) == len(df)
+    assert m["R1_balanced"].sum() == m["R3_skewed"].sum() == REF_TOTAL
     print("Any missing values?", bool(m[FEATURES].isna().any().any()))

@@ -25,7 +25,7 @@ from baselines.fl_common import (ROOT, SITES, load_heart, make_model, train_loca
 SEEDS = [11, 22, 33, 44, 55]
 ROUNDS, EPOCHS, LR, BATCH = 50, 1, 0.01, 16  # from the plan (batch size is our choice)
 
-OUT = PROJECT_ROOT / "data" / "results"
+OUT = PROJECT_ROOT / "data" / "results_v2"   # new results; old "results" stays untouched
 OUT.mkdir(parents=True, exist_ok=True)
 
 data, feats = load_heart()

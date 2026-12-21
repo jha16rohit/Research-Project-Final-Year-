@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 URL = "https://archive.ics.uci.edu/static/public/45/heart+disease.zip"
-OUT = Path("D:\\Assets\\final year\\dataset\\data\\heart_disease")
+OUT = Path(__file__).resolve().parent.parent / "raw" / "heart"
 COLS = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
         "thalach", "exang", "oldpeak", "slope", "ca", "thal", "num"]
 SITES = ["cleveland", "hungarian", "switzerland", "va"]
