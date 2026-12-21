@@ -8,7 +8,7 @@
 #   3. Pick three 100-patient reference sets (balanced / proportional / skewed).
 #   4. Scale the numbers using the public REFERENCE POOL only.
 # Run:  python .\prepare_cdc.py
-# Output: processed_v2\cdc_kappa100_ready.csv and processed_v2\cdc_kappa10_ready.csv
+# Output: processed\cdc_kappa100_ready.csv and processed\cdc_kappa10_ready.csv
 
 from pathlib import Path
 import numpy as np
