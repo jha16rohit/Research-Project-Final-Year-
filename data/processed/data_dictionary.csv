@@ -1,0 +1,12 @@
+feature,meaning
+age,age in years
+sex,"sex (1 = male, 0 = female)"
+cp,chest pain type (1 to 4)
+trestbps,resting blood pressure
+chol,serum cholesterol (0 = missing in Switzerland and part of VA)
+fbs,fasting blood sugar above 120 (1 = yes)
+restecg,resting ECG result (0 to 2)
+thalach,maximum heart rate reached
+exang,exercise-induced chest pain (1 = yes)
+oldpeak,ST depression after exercise
+y,target: 1 = heart disease present
