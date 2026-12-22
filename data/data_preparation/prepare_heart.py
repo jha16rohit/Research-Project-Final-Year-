@@ -1,49 +1,64 @@
-# prepare_cdc.py  (version 2: equal-size clients, controlled label skew)
-# PURPOSE: Turn the 10,000-row CDC diabetes sample into a federated dataset:
-#   1. Share the patients out among 10 pretend hospitals, each with 1,000 patients.
-#      Only the share of diabetic patients differs between hospitals.
-#        kappa = 100 -> hospitals are similar (near-IID)
-#        kappa = 10  -> hospitals are clearly different (non-IID)
-#   2. Give each patient a role (protected / reference / calibration / test).
-#   3. Pick three 100-patient reference sets (balanced / proportional / skewed).
-#   4. Scale the numbers using the public REFERENCE POOL only.
-# Run:  python .\prepare_cdc.py
-# Output: processed\cdc_kappa100_ready.csv and processed\cdc_kappa10_ready.csv
+# prepare_heart.py   (version 2: public-reference-only scaling and imputation)
+# PURPOSE: Turn the manifest into model-ready numbers.
+#   1. Mark impossible zeros (cholesterol = 0, blood pressure = 0) as MISSING.
+#   2. Learn the scaling numbers (mean, spread) and the fill-in values (medians)
+#      from the REFERENCE POOL ONLY. The reference pool is the small public set the
+#      server already holds, so no private hospital data is pooled to compute them.
+#   3. Apply those same frozen numbers to every patient (train, reference,
+#      calibration, test). Nothing is fitted on protected or test patients.
+#   4. Turn the category columns (cp, restecg) into 0/1 columns.
+#   5. Save the ready table, the frozen numbers and a data dictionary.
+# Run:  python .\prepare_data.py
 
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-# ---------- SETTINGS ----------
-SEED = 2026
-N_CLIENTS = 10                       # number of pretend hospitals
-KAPPAS = [100, 10]                   # big = similar hospitals, small = different hospitals
-TEST_FRAC, CALIB_FRAC, REF_FRAC = 0.20, 0.05, 0.05   # the rest is "protected" (training)
-REF_TOTAL = 100                      # size of each reference set
-
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "processed"
 OUT.mkdir(exist_ok=True)
 
 # Columns that are numbers or ordered scales (these get scaled)
 SCALE_COLS = ["BMI", "GenHlth", "MentHlth", "PhysHlth", "Age", "Education", "Income"]
 
-df = pd.read_csv(ROOT / "raw" / "cdc" / "cdc_diabetes_10k.csv")
-df["row_id"] = [f"cdc_{i:05d}" for i in range(len(df))]       # unique ID per patient
-df["y"] = df["Diabetes_binary"].astype(int)                   # 1 = has diabetes
-FEATURES = [c for c in df.columns if c not in ("Diabetes_binary", "y", "row_id")]
+# Columns that are real measurements (need scaling)
+NUMERIC = ["age", "trestbps", "chol", "thalach", "oldpeak"]
+# Columns where a value of 0 is impossible, so 0 really means "not recorded"
+ZERO_MEANS_MISSING = ["chol", "trestbps"]
+# Columns that are categories (turned into separate 0/1 columns)
+CATEGORY = {"cp": [1, 2, 3, 4], "restecg": [0, 1, 2]}   # fixed list of allowed values
+# Columns that are already 0/1 (left unchanged)
+BINARY = ["sex", "fbs", "exang"]
 
+# ---------- STEP 1: mark impossible zeros as missing ----------
+raw = m.copy()
+for c in ZERO_MEANS_MISSING:
+    raw[c] = raw[c].replace(0, np.nan)
+n_filled = raw[ZERO_MEANS_MISSING].isna().groupby(raw["site"]).sum()   # for the report
 
-def take(frame, n, seed):
-    """Remove n patients from 'frame'. Returns (what is left, the n removed).
-    Keeps the diabetic / non-diabetic ratio similar when possible."""
-    try:
-        rest, part = train_test_split(frame, test_size=n, stratify=frame["y"], random_state=seed)
-    except ValueError:                                        # a class is too rare to stratify
-        rest, part = train_test_split(frame, test_size=n, random_state=seed)
-    return rest, part
+# ---------- STEP 2: learn the numbers from the REFERENCE POOL only ----------
+ref = raw[raw["split"] == "reference_pool"]
+stats = {}
+for c in NUMERIC:
+    valid = ref[c].dropna()                       # ignore missing values when learning
+    std = float(valid.std(ddof=0))
+    stats[c] = {"median": float(valid.median()),  # used to fill gaps
+                "mean": float(valid.mean()),
+                "std": std if std > 0 else 1.0}   # guard against a constant column
 
+# ---------- STEP 3: apply the frozen numbers to EVERY patient ----------
+ready = m[["row_id", "site", "split", "y", "R1_balanced", "R2_proportional", "R3_skewed"]].copy()
+for c in NUMERIC:
+    filled = raw[c].fillna(stats[c]["median"])                     # gap -> reference median
+    ready[c] = (filled - stats[c]["mean"]) / stats[c]["std"]       # (value - mean) / spread
+for c in BINARY:
+    ready[c] = m[c].astype(int)
+
+# ---------- STEP 4: category columns -> 0/1 columns ----------
+for col, levels in CATEGORY.items():
+    for lv in levels:
+        ready[f"{col}_{lv}"] = (m[col] == lv).astype(int)    # 1 if the patient has this value
 
 def partition_equal_size(y, kappa, rng):
     """Give every client the same number of patients but a different diabetic rate.
@@ -56,84 +71,31 @@ def partition_equal_size(y, kappa, rng):
     total_pos = int(y.sum())
     base = y.mean()                                           # overall diabetic rate (~0.139)
 
-    rates = rng.beta(kappa * base, kappa * (1 - base), N_CLIENTS)
-    pos = np.round(rates / rates.sum() * total_pos).astype(int)   # diabetic patients per client
-    pos = np.clip(pos, 0, size)
+# ---------- STEP 5: save everything ----------
+ready.to_csv(OUT / "heart_ready.csv", index=False)
+with open(OUT / "scaler_stats.json", "w") as f:
+    json.dump({"fitted_on": "reference_pool only", "numeric_scaling": stats,
+               "zero_means_missing": ZERO_MEANS_MISSING, "features": FEATURES}, f, indent=2)
 
-    # fix any rounding drift so the total number of diabetic patients is exact
-    diff = total_pos - pos.sum()
-    while diff != 0:
-        c = rng.integers(N_CLIENTS)
-        if diff > 0 and pos[c] < size:
-            pos[c] += 1; diff -= 1
-        elif diff < 0 and pos[c] > 0:
-            pos[c] -= 1; diff += 1
+dictionary = pd.DataFrame({
+    "feature": ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
+                "thalach", "exang", "oldpeak", "y"],
+    "meaning": ["age in years", "sex (1 = male, 0 = female)",
+                "chest pain type (1 to 4)",
+                "resting blood pressure (0 = missing, filled with reference median)",
+                "serum cholesterol (0 = missing in Switzerland and part of VA, filled with reference median)",
+                "fasting blood sugar above 120 (1 = yes)", "resting ECG result (0 to 2)",
+                "maximum heart rate reached", "exercise-induced chest pain (1 = yes)",
+                "ST depression after exercise", "target: 1 = heart disease present"]})
+dictionary.to_csv(OUT / "data_dictionary.csv", index=False)
 
-    pos_idx = np.where(y == 1)[0]; rng.shuffle(pos_idx)       # shuffled diabetic patients
-    neg_idx = np.where(y == 0)[0]; rng.shuffle(neg_idx)       # shuffled non-diabetic patients
-    clients, p_at, n_at = [], 0, 0
-    for c in range(N_CLIENTS):
-        n_neg = size - pos[c]
-        clients.append(list(pos_idx[p_at:p_at + pos[c]]) + list(neg_idx[n_at:n_at + n_neg]))
-        p_at += pos[c]; n_at += n_neg
-    return clients
-
-
-def draw_reference(manifest, counts, rng):
-    """Pick patients from each client's reference pool. counts = wanted number per client."""
-    flag = pd.Series(False, index=manifest.index)
-    for c, k in enumerate(counts):
-        pool = manifest[(manifest.client == c) & (manifest.split == "reference_pool")].index
-        k = min(int(k), len(pool))                            # cannot take more than exist
-        if k > 0:
-            flag.loc[rng.choice(pool, size=k, replace=False)] = True
-    return flag
-
-
-for kappa in KAPPAS:
-    rng = np.random.default_rng(SEED)
-    parts = partition_equal_size(df["y"].to_numpy(), kappa, rng)
-
-    # ---------- STEP 1 and 2: assign clients, then roles inside each client ----------
-    frames = []
-    for c, ids in enumerate(parts):
-        sub = df.iloc[ids].copy()
-        sub["client"] = c
-        n = len(sub)
-        rest, test = take(sub, int(n * TEST_FRAC), SEED)
-        rest, calib = take(rest, int(n * CALIB_FRAC), SEED)
-        rest, ref = take(rest, int(n * REF_FRAC), SEED)
-        for role, part in [("test", test), ("calibration", calib),
-                           ("reference_pool", ref), ("protected", rest)]:
-            part = part.copy()
-            part["split"] = role
-            frames.append(part)
-    m = pd.concat(frames, ignore_index=True)
-
-    # ---------- STEP 3: three reference sets of about 100 patients ----------
-    balanced = np.full(N_CLIENTS, REF_TOTAL // N_CLIENTS)     # 10 from every client
-    skewed = np.full(N_CLIENTS, 6)                            # 6 from each other client ...
-    skewed[0] = 46                                            # ... and 46 from client 0 (total 100)
-    m["R1_balanced"] = draw_reference(m, balanced, rng)
-    m["R2_proportional"] = draw_reference(m, balanced, rng)   # same counts as R1: NOT a separate condition
-    m["R3_skewed"] = draw_reference(m, skewed, rng)
-
-    # ---------- STEP 4: scale using the public reference pool only ----------
-    ref = m[m.split == "reference_pool"]
-    for col in SCALE_COLS:
-        mean, std = ref[col].mean(), ref[col].std(ddof=0)
-        m[col] = (m[col] - mean) / std
-
-    keep = ["row_id", "client", "split", "y", "R1_balanced", "R2_proportional", "R3_skewed"] + FEATURES
-    name = f"cdc_kappa{kappa}_ready.csv"
-    m[keep].to_csv(OUT / name, index=False)
-
-    # ---------- CHECKS ----------
-    print(f"\n===== kappa = {kappa}  ->  {name} =====")
-    summary = m.groupby("client").agg(patients=("y", "size"), diabetic_rate=("y", "mean"))
-    print(summary.round(3).to_string())
-    print("Patients per role:", m["split"].value_counts().to_dict())
-    print("Reference sets:", m[["R1_balanced", "R2_proportional", "R3_skewed"]].sum().to_dict())
-    assert m["row_id"].is_unique and len(m) == len(df)
-    assert m["R1_balanced"].sum() == m["R3_skewed"].sum() == REF_TOTAL
-    print("Any missing values?", bool(m[FEATURES].isna().any().any()))
+# ---------- CHECKS ----------
+print("Model inputs:", len(FEATURES), FEATURES)
+print("\nValues treated as missing and filled with the reference median (per hospital):")
+print(n_filled.to_string())
+print("\nFrozen numbers learned from the reference pool:")
+print(pd.DataFrame(stats).T.round(3).to_string())
+print("\nMean of scaled numeric columns on the reference pool (close to 0, not exact):")
+print(ready[ready.split == "reference_pool"][NUMERIC].mean().round(3).to_string())
+print("\nAny missing values left?", bool(ready[FEATURES].isna().any().any()))
+print("Saved:", OUT / "heart_ready.csv")

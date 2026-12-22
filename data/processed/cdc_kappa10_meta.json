@@ -1,0 +1,37 @@
+{
+  "kappa": 10,
+  "skew_client": 6,
+  "skew_client_rate": 0.312,
+  "overall_rate": 0.1381,
+  "scaling_fitted_on": "reference_pool only",
+  "scaling": {
+    "BMI": {
+      "mean": 28.888,
+      "std": 7.75418957725435
+    },
+    "GenHlth": {
+      "mean": 2.53,
+      "std": 1.077543502602099
+    },
+    "MentHlth": {
+      "mean": 3.046,
+      "std": 7.032772141908196
+    },
+    "PhysHlth": {
+      "mean": 3.984,
+      "std": 8.319599990384152
+    },
+    "Age": {
+      "mean": 7.936,
+      "std": 2.853051699496523
+    },
+    "Education": {
+      "mean": 5.07,
+      "std": 1.0065286881157436
+    },
+    "Income": {
+      "mean": 5.994,
+      "std": 2.135875464534391
+    }
+  }
+}
