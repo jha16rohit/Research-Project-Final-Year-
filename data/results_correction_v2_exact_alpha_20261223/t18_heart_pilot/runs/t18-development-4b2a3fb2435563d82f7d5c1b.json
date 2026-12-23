@@ -1,0 +1,282 @@
+{
+  "run": {
+    "attack": "A1",
+    "attacker": "switzerland",
+    "dataset": "heart",
+    "dp": "eps4",
+    "draw": 0,
+    "ema": false,
+    "family": "fltrust",
+    "frr_all_sites": 0.19444444444444445,
+    "frr_main_sites": 0.19444444444444445,
+    "honest_epsilon_ok": true,
+    "honest_max_epsilon": 3.9974609363342664,
+    "invalid_rounds": 0,
+    "k": null,
+    "malicious_recall": 1.0,
+    "method": "baseline",
+    "mix": "R1",
+    "model": "logreg",
+    "no_update_rounds": 0,
+    "phase": "development",
+    "profile": "pilot",
+    "reference_hash": "630ccb68c662851afb541ed9cf111392329521e4a2eaad03007dfa9821022bff",
+    "rounds": 12,
+    "run_id": "t18-development-4b2a3fb2435563d82f7d5c1b",
+    "runtime_s": 2.052,
+    "seed": 711,
+    "stage": "t18",
+    "variant": null
+  },
+  "sites": [
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 0.6304991745419366,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9974609363342664,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 139,
+      "phase": "development",
+      "rejection_rate": 0.08333333333333333,
+      "role": "not_evaluated",
+      "run_id": "t18-development-4b2a3fb2435563d82f7d5c1b",
+      "seed": 711,
+      "sigma": 1.2646484375,
+      "site": "cleveland",
+      "stage": "t18"
+    },
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 0.1949097256833471,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9918338979313077,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 120,
+      "phase": "development",
+      "rejection_rate": 0.5,
+      "role": "not_evaluated",
+      "run_id": "t18-development-4b2a3fb2435563d82f7d5c1b",
+      "seed": 711,
+      "sigma": 1.35009765625,
+      "site": "hungary",
+      "stage": "t18"
+    },
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 0.0,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9951665148525977,
+      "family": "fltrust",
+      "honest": false,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 21,
+      "phase": "development",
+      "rejection_rate": 1.0,
+      "role": "not_evaluated",
+      "run_id": "t18-development-4b2a3fb2435563d82f7d5c1b",
+      "seed": 711,
+      "sigma": 2.5830078125,
+      "site": "switzerland",
+      "stage": "t18"
+    },
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 3.8161907942778193,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9944684506769756,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 60,
+      "phase": "development",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-development-4b2a3fb2435563d82f7d5c1b",
+      "seed": 711,
+      "sigma": 1.71630859375,
+      "site": "va",
+      "stage": "t18"
+    }
+  ],
+  "trace": {
+    "attacker_index": 2,
+    "scores": [
+      [
+        0.2038532785908766,
+        -0.14941048046589278,
+        -0.5983719594499989,
+        0.5494017670211855
+      ],
+      [
+        0.2982046252934,
+        0.19288228896812265,
+        -0.4730156651548327,
+        0.5022066511859816
+      ],
+      [
+        0.10362599220792151,
+        0.05995138291224769,
+        -0.7356685595321573,
+        0.7731761542561993
+      ],
+      [
+        -0.020445311887489215,
+        0.15404142895597744,
+        -0.47970341283780354,
+        0.3205922715787254
+      ],
+      [
+        0.15375550021138285,
+        -0.0417174742279028,
+        -0.4742043790856138,
+        0.5374312266548824
+      ],
+      [
+        0.26150431893713966,
+        0.20025402252294933,
+        -0.7998133768217279,
+        0.6066243924082543
+      ],
+      [
+        0.3304454426175,
+        0.009342456828261056,
+        -0.3242759014934336,
+        0.4953651364204962
+      ],
+      [
+        0.04113813046038148,
+        -0.1061584290666728,
+        -0.49198727895107847,
+        0.5404490760976977
+      ],
+      [
+        0.4205907826516365,
+        -0.37497445331142387,
+        -0.534981942582951,
+        0.19312508792068017
+      ],
+      [
+        0.031474406591470994,
+        -0.11245651392049641,
+        -0.5563612115070615,
+        0.37969109248299626
+      ],
+      [
+        0.5041139747400523,
+        0.03939234879078912,
+        -0.4469326861857601,
+        0.34882961520717154
+      ],
+      [
+        0.0972993094973015,
+        -0.12021620241595776,
+        -0.6696611429573895,
+        0.5459737128338523
+      ]
+    ],
+    "sigma": [
+      1.2646484375,
+      1.35009765625,
+      2.5830078125,
+      1.71630859375
+    ],
+    "valid": [
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  }
+}

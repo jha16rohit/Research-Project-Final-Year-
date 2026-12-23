@@ -1,0 +1,282 @@
+{
+  "run": {
+    "attack": "A1",
+    "attacker": "switzerland",
+    "dataset": "heart",
+    "dp": "eps4",
+    "draw": 0,
+    "ema": false,
+    "family": "zeno",
+    "frr_all_sites": 0.08333333333333333,
+    "frr_main_sites": 0.08333333333333333,
+    "honest_epsilon_ok": true,
+    "honest_max_epsilon": 3.9974609363342664,
+    "invalid_rounds": 0,
+    "k": null,
+    "malicious_recall": 0.75,
+    "method": "baseline",
+    "mix": "R1",
+    "model": "logreg",
+    "no_update_rounds": 0,
+    "phase": "development",
+    "profile": "pilot",
+    "reference_hash": "630ccb68c662851afb541ed9cf111392329521e4a2eaad03007dfa9821022bff",
+    "rounds": 12,
+    "run_id": "t18-development-caab96fc58f0a61deca417aa",
+    "runtime_s": 3.834,
+    "seed": 711,
+    "stage": "t18",
+    "variant": null
+  },
+  "sites": [
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 0.8153477218225419,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9974609363342664,
+      "family": "zeno",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 139,
+      "phase": "development",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-development-caab96fc58f0a61deca417aa",
+      "seed": 711,
+      "sigma": 1.2646484375,
+      "site": "cleveland",
+      "stage": "t18"
+    },
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 0.7083333333333334,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9918338979313077,
+      "family": "zeno",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 120,
+      "phase": "development",
+      "rejection_rate": 0.25,
+      "role": "not_evaluated",
+      "run_id": "t18-development-caab96fc58f0a61deca417aa",
+      "seed": 711,
+      "sigma": 1.35009765625,
+      "site": "hungary",
+      "stage": "t18"
+    },
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 1.349206349206349,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9951665148525977,
+      "family": "zeno",
+      "honest": false,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 21,
+      "phase": "development",
+      "rejection_rate": 0.75,
+      "role": "not_evaluated",
+      "run_id": "t18-development-caab96fc58f0a61deca417aa",
+      "seed": 711,
+      "sigma": 2.5830078125,
+      "site": "switzerland",
+      "stage": "t18"
+    },
+    {
+      "attack": "A1",
+      "attacker": "switzerland",
+      "attenuation": 1.8888888888888886,
+      "dataset": "heart",
+      "dp": "eps4",
+      "draw": 0,
+      "epsilon_spent": 3.9944684506769756,
+      "family": "zeno",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 60,
+      "phase": "development",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-development-caab96fc58f0a61deca417aa",
+      "seed": 711,
+      "sigma": 1.71630859375,
+      "site": "va",
+      "stage": "t18"
+    }
+  ],
+  "trace": {
+    "attacker_index": 2,
+    "scores": [
+      [
+        0.004126627188202434,
+        -0.003343484565380736,
+        -0.006076570049935346,
+        0.005907138583540165
+      ],
+      [
+        -0.0003845557441518599,
+        0.0006861740057590507,
+        -0.01119557389553759,
+        0.006744654886016707
+      ],
+      [
+        0.003503709738565529,
+        -0.002497857426576336,
+        -0.010363632412396635,
+        0.007077456549387058
+      ],
+      [
+        -0.001203584768826045,
+        -0.0008037902204954053,
+        -0.0066063704299153606,
+        -0.0011731615100313703
+      ],
+      [
+        -0.0031196109089322386,
+        -0.007718297694603445,
+        -0.004977372892030908,
+        0.00867958209929388
+      ],
+      [
+        -0.0032354788319735664,
+        0.003026437441012053,
+        -0.008142093927433244,
+        0.0018480126397298485
+      ],
+      [
+        -0.0036930238727813595,
+        -0.006712057483153906,
+        -0.006192518293837088,
+        0.005643931455307101
+      ],
+      [
+        -0.006043852949067147,
+        -0.004961098057568038,
+        -0.007157243592243241,
+        0.0015599721475250943
+      ],
+      [
+        -0.001832026646549641,
+        -0.00569248439035948,
+        -0.008113778533698053,
+        0.002883179758393582
+      ],
+      [
+        -0.0005581077029872057,
+        -0.008511878450466932,
+        -0.0021960975067345876,
+        -0.002821936598661567
+      ],
+      [
+        -0.0029097266141529595,
+        -0.002455981916181568,
+        -0.00414067349102923,
+        -7.68693876440253e-05
+      ],
+      [
+        -0.002584757060151131,
+        -0.007565167174403331,
+        -0.010087106869624373,
+        -4.064921087562097e-05
+      ]
+    ],
+    "sigma": [
+      1.2646484375,
+      1.35009765625,
+      2.5830078125,
+      1.71630859375
+    ],
+    "valid": [
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  }
+}
