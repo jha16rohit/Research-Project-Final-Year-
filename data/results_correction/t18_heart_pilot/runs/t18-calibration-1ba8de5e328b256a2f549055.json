@@ -1,0 +1,282 @@
+{
+  "run": {
+    "attack": "none",
+    "attacker": "none",
+    "dataset": "heart",
+    "dp": "clip",
+    "draw": 0,
+    "ema": false,
+    "family": "fltrust",
+    "frr_all_sites": 0.0,
+    "frr_main_sites": 0.0,
+    "honest_epsilon_ok": null,
+    "honest_max_epsilon": null,
+    "invalid_rounds": 0,
+    "k": null,
+    "malicious_recall": null,
+    "method": "baseline",
+    "mix": "R1",
+    "model": "logreg",
+    "no_update_rounds": 0,
+    "phase": "calibration",
+    "profile": "pilot",
+    "reference_hash": "d3be85462e3754aae59251bc601dd2815a4aef18350fe183e0079deac37334cf",
+    "rounds": 12,
+    "run_id": "t18-calibration-1ba8de5e328b256a2f549055",
+    "runtime_s": 1.199,
+    "seed": 702,
+    "stage": "t18",
+    "variant": null
+  },
+  "sites": [
+    {
+      "attack": "none",
+      "attacker": "none",
+      "attenuation": 0.5935233576680626,
+      "dataset": "heart",
+      "dp": "clip",
+      "draw": 0,
+      "epsilon_spent": null,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 139,
+      "phase": "calibration",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-calibration-1ba8de5e328b256a2f549055",
+      "seed": 702,
+      "sigma": 0.0,
+      "site": "cleveland",
+      "stage": "t18"
+    },
+    {
+      "attack": "none",
+      "attacker": "none",
+      "attenuation": 0.3419322811122681,
+      "dataset": "heart",
+      "dp": "clip",
+      "draw": 0,
+      "epsilon_spent": null,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 120,
+      "phase": "calibration",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-calibration-1ba8de5e328b256a2f549055",
+      "seed": 702,
+      "sigma": 0.0,
+      "site": "hungary",
+      "stage": "t18"
+    },
+    {
+      "attack": "none",
+      "attacker": "none",
+      "attenuation": 4.966107260870719,
+      "dataset": "heart",
+      "dp": "clip",
+      "draw": 0,
+      "epsilon_spent": null,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 21,
+      "phase": "calibration",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-calibration-1ba8de5e328b256a2f549055",
+      "seed": 702,
+      "sigma": 0.0,
+      "site": "switzerland",
+      "stage": "t18"
+    },
+    {
+      "attack": "none",
+      "attacker": "none",
+      "attenuation": 1.8696687845396995,
+      "dataset": "heart",
+      "dp": "clip",
+      "draw": 0,
+      "epsilon_spent": null,
+      "family": "fltrust",
+      "honest": true,
+      "method": "baseline",
+      "mix": "R1",
+      "model": "logreg",
+      "n_train": 60,
+      "phase": "calibration",
+      "rejection_rate": 0.0,
+      "role": "not_evaluated",
+      "run_id": "t18-calibration-1ba8de5e328b256a2f549055",
+      "seed": 702,
+      "sigma": 0.0,
+      "site": "va",
+      "stage": "t18"
+    }
+  ],
+  "trace": {
+    "attacker_index": null,
+    "scores": [
+      [
+        0.6731544473850256,
+        0.29496787300171945,
+        0.6878564593507875,
+        0.6608903291782281
+      ],
+      [
+        0.3119248805760078,
+        0.22990858781799878,
+        0.5943163767153324,
+        0.7699705171327509
+      ],
+      [
+        0.29332367742964244,
+        0.2714363196841893,
+        0.683443334689694,
+        0.7422051917195023
+      ],
+      [
+        0.4823692256419735,
+        0.32150347038874505,
+        0.7410868795878851,
+        0.766775053342681
+      ],
+      [
+        0.7307154506191271,
+        0.26345910903805125,
+        0.6831494008513405,
+        0.7501961657272288
+      ],
+      [
+        0.5803536490064609,
+        0.19272431175555424,
+        0.7234451098230464,
+        0.7886397906172429
+      ],
+      [
+        0.5281392425218938,
+        0.19362495379806627,
+        0.6883449228651012,
+        0.7315884297065453
+      ],
+      [
+        0.518315345376454,
+        0.3425944049437314,
+        0.6536886175580593,
+        0.7769667264628906
+      ],
+      [
+        0.5159250311217787,
+        0.24007613467154754,
+        0.7525635104334082,
+        0.6941802930146282
+      ],
+      [
+        0.6754474987450199,
+        0.26984077456793965,
+        0.6118468982096901,
+        0.6648949696941618
+      ],
+      [
+        0.4685074052254596,
+        0.3676705146951291,
+        0.6948900894937353,
+        0.6616986636410074
+      ],
+      [
+        0.7557746431384742,
+        0.22051741319174778,
+        0.6328672098849146,
+        0.7385607156196609
+      ]
+    ],
+    "sigma": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "valid": [
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  }
+}

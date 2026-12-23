@@ -1,0 +1,28 @@
+{
+  "comparison_count": 64,
+  "complete": true,
+  "dataset": "heart",
+  "elapsed_s": 28977.1,
+  "eps4_accountant_failures": [],
+  "eval_count": 2160,
+  "expected_comparisons": 64,
+  "expected_count": 2752,
+  "matched_comparisons": 27,
+  "model": "logreg",
+  "note": "Execution complete does not imply research hypothesis or privacy guarantee passed; unmatched comparisons remain reported.",
+  "phase_counts": {
+    "calibration": 16,
+    "dev_validation": 512,
+    "development": 64,
+    "evaluation": 2160
+  },
+  "planned_phase_counts": {
+    "calibration": 16,
+    "dev_validation": 512,
+    "development": 64,
+    "evaluation": 2160
+  },
+  "profile": "standard",
+  "run_count": 2752,
+  "stage": "t19"
+}

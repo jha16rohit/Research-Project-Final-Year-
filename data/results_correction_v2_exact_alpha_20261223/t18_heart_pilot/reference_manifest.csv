@@ -1,0 +1,5 @@
+phase,mix,draw,seed,sick,size,reference_hash,site_counts
+calibration,R1,0,701,16,24,d3be85462e3754aae59251bc601dd2815a4aef18350fe183e0079deac37334cf,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+development,R1,0,711,16,24,630ccb68c662851afb541ed9cf111392329521e4a2eaad03007dfa9821022bff,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+dev_validation,R1,0,711,16,24,630ccb68c662851afb541ed9cf111392329521e4a2eaad03007dfa9821022bff,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+evaluation,R1,0,301,16,24,8ff4dc3756bd9073cda720cb402ed67e6d410e2f572e086ef110b69ebd94be12,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"

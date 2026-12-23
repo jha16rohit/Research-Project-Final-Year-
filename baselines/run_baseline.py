@@ -6,7 +6,7 @@
 #   fedavg      = federated averaging (what the real system does)
 # Run from FINAL YEAR:  python -m baselines.run_baseline
 #   (or from baselines:  python .\run_baselines.py)
-# Output: results\e1_summary.csv  and  results\e1_per_site.csv
+# Output: data\results_v3\e1_summary.csv  and  e1_per_site.csv
 
 from pathlib import Path
 import sys
@@ -15,15 +15,17 @@ import numpy as np
 import pandas as pd
 import torch
 
-from baselines.fl_common import (ROOT, SITES, load_heart, make_model, train_local, fedavg, evaluate)
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from baselines.fl_common import ( SITES, load_heart, make_model, train_local, fedavg, evaluate)
 
 SEEDS = [11, 22, 33, 44, 55]
 ROUNDS, EPOCHS, LR, BATCH = 50, 1, 0.01, 8   # all from the plan: 50 rounds, 1 local epoch, lr 0.01 (pilot start), batch 8
 
-SEEDS = [11, 22, 33, 44, 55]
-ROUNDS, EPOCHS, LR, BATCH = 50, 1, 0.01, 8
-
-OUT = ROOT / "data" / "results_v2"
+OUT = PROJECT_ROOT / "data" / "results_v3"   # only the results go in this new folder
 OUT.mkdir(parents=True, exist_ok=True)
 
 data, feats = load_heart()

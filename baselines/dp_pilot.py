@@ -16,7 +16,7 @@
 #
 # Install once (inside your .venv):  pip install opacus
 # Run from FINAL YEAR:  python -m baselines.dp_pilot
-# Output: data\results\dp_pilot_summary.csv  and  dp_pilot_per_site.csv
+# Output: data\results_v3\dp_pilot_summary.csv  and  dp_pilot_per_site.csv
 
 import sys
 import time
@@ -46,7 +46,7 @@ CLIP = 1.0                         # per-record gradient clipping norm C
 DELTA = 1e-5
 CONDITIONS = {"clip_only": None, "eps8": 8.0, "eps4": 4.0}   # name -> target epsilon
 
-OUT = PROJECT_ROOT / "data" / "results"
+OUT = PROJECT_ROOT / "data" / "results_v3"   # only the results go in this new folder
 OUT.mkdir(parents=True, exist_ok=True)
 LOSS = nn.BCEWithLogitsLoss()
 

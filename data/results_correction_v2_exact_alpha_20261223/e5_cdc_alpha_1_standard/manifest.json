@@ -1,0 +1,392 @@
+{
+  "config": {
+    "attacks": [
+      [
+        "none",
+        "none"
+      ],
+      [
+        "A1",
+        "client_01"
+      ],
+      [
+        "A1",
+        "client_06"
+      ],
+      [
+        "A2",
+        "client_01"
+      ],
+      [
+        "A2",
+        "client_06"
+      ]
+    ],
+    "burn_in": 10,
+    "cal_seeds": [
+      701,
+      702
+    ],
+    "dev_seeds": [
+      711
+    ],
+    "dp_conditions": {
+      "clip": null,
+      "eps4": 4.0
+    },
+    "draws": 1,
+    "emas": [
+      true
+    ],
+    "eval_seeds": [
+      11,
+      22
+    ],
+    "mix_names": [
+      "R1",
+      "R3"
+    ],
+    "reference_seeds": {
+      "calibration": 701,
+      "development": 711,
+      "evaluation": 301
+    },
+    "rounds": 50,
+    "variants": [
+      "both"
+    ]
+  },
+  "dataset": {
+    "dataset": "cdc_alpha_1",
+    "features": [
+      "HighBP",
+      "HighChol",
+      "CholCheck",
+      "BMI",
+      "Smoker",
+      "Stroke",
+      "HeartDiseaseorAttack",
+      "PhysActivity",
+      "Fruits",
+      "Veggies",
+      "HvyAlcoholConsump",
+      "AnyHealthcare",
+      "NoDocbcCost",
+      "GenHlth",
+      "MentHlth",
+      "PhysHlth",
+      "DiffWalk",
+      "Sex",
+      "Age",
+      "Education",
+      "Income"
+    ],
+    "matched_sick": 14,
+    "mixes": {
+      "R1": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "R3": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        55,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "partition": {
+      "accepted_attempt": 6,
+      "alpha": 1.0,
+      "assignment_hash": "2caadc08d668d631473d392fa602d2ac12c4c79042ff4b7a0100097700b6d1e2",
+      "conditional_sampling": true,
+      "partition_seed": 2026,
+      "probabilities": [
+        [
+          0.045510383595949215,
+          0.06310960841227689,
+          0.19685211306361453,
+          0.029068006256726283,
+          0.012824709795768613,
+          0.30660391984148483,
+          0.13048693168492598,
+          0.08396177069236231,
+          0.0825803406307847,
+          0.04900221602610663
+        ],
+        [
+          0.008965454589161927,
+          0.08203707041820697,
+          0.17499369380963598,
+          0.1281833881209716,
+          0.21005466819973542,
+          0.08993941198847538,
+          0.0030736537079293215,
+          0.19100085679330298,
+          0.05733210644625138,
+          0.054419695926329115
+        ]
+      ],
+      "site_label_rates": {
+        "calibration": {
+          "client_01": 0.0,
+          "client_02": 0.03225806451612903,
+          "client_03": 0.21951219512195122,
+          "client_04": 0.5882352941176471,
+          "client_05": 0.9375,
+          "client_06": 0.031055900621118012,
+          "client_07": 0.0,
+          "client_08": 0.22448979591836735,
+          "client_09": 0.2,
+          "client_10": 0.041666666666666664
+        },
+        "protected": {
+          "client_01": 0.04119850187265917,
+          "client_02": 0.18619246861924685,
+          "client_03": 0.12017167381974249,
+          "client_04": 0.4041095890410959,
+          "client_05": 0.7416974169741697,
+          "client_06": 0.04487179487179487,
+          "client_07": 0.007281553398058253,
+          "client_08": 0.27722772277227725,
+          "client_09": 0.08703703703703704,
+          "client_10": 0.1282051282051282
+        },
+        "reference_pool": {
+          "client_01": 0.045454545454545456,
+          "client_02": 0.13333333333333333,
+          "client_03": 0.13,
+          "client_04": 0.47368421052631576,
+          "client_05": 0.8333333333333334,
+          "client_06": 0.03731343283582089,
+          "client_07": 0.0,
+          "client_08": 0.2641509433962264,
+          "client_09": 0.04878048780487805,
+          "client_10": 0.25
+        },
+        "test": {
+          "client_01": 0.012195121951219513,
+          "client_02": 0.24161073825503357,
+          "client_03": 0.10396039603960396,
+          "client_04": 0.39705882352941174,
+          "client_05": 0.7530864197530864,
+          "client_06": 0.0466786355475763,
+          "client_07": 0.0,
+          "client_08": 0.31413612565445026,
+          "client_09": 0.08053691275167785,
+          "client_10": 0.11224489795918367
+        }
+      },
+      "site_role_counts": {
+        "calibration": {
+          "client_01": 22,
+          "client_02": 31,
+          "client_03": 82,
+          "client_04": 17,
+          "client_05": 16,
+          "client_06": 161,
+          "client_07": 53,
+          "client_08": 49,
+          "client_09": 45,
+          "client_10": 24
+        },
+        "protected": {
+          "client_01": 267,
+          "client_02": 478,
+          "client_03": 1398,
+          "client_04": 292,
+          "client_05": 271,
+          "client_06": 1872,
+          "client_07": 824,
+          "client_08": 707,
+          "client_09": 540,
+          "client_10": 351
+        },
+        "reference_pool": {
+          "client_01": 22,
+          "client_02": 30,
+          "client_03": 100,
+          "client_04": 19,
+          "client_05": 18,
+          "client_06": 134,
+          "client_07": 55,
+          "client_08": 53,
+          "client_09": 41,
+          "client_10": 28
+        },
+        "test": {
+          "client_01": 82,
+          "client_02": 149,
+          "client_03": 404,
+          "client_04": 68,
+          "client_05": 81,
+          "client_06": 557,
+          "client_07": 221,
+          "client_08": 191,
+          "client_09": 149,
+          "client_10": 98
+        }
+      }
+    },
+    "preprocessed": false,
+    "reference_scaler": {
+      "mean": {
+        "Age": -7.815970093361102e-17,
+        "AnyHealthcare": 0.966,
+        "BMI": 3.375077994860476e-17,
+        "CholCheck": 0.964,
+        "DiffWalk": 0.176,
+        "Education": -2.842170943040401e-16,
+        "Fruits": 0.642,
+        "GenHlth": -1.7408297026122455e-16,
+        "HeartDiseaseorAttack": 0.106,
+        "HighBP": 0.43,
+        "HighChol": 0.414,
+        "HvyAlcoholConsump": 0.05,
+        "Income": -1.6697754290362354e-16,
+        "MentHlth": 7.815970093361102e-17,
+        "NoDocbcCost": 0.084,
+        "PhysActivity": 0.76,
+        "PhysHlth": -2.842170943040401e-17,
+        "Sex": 0.468,
+        "Smoker": 0.45,
+        "Stroke": 0.04,
+        "Veggies": 0.812
+      },
+      "std": {
+        "Age": 1.0,
+        "AnyHealthcare": 0.18122913673027305,
+        "BMI": 0.9999999999999999,
+        "CholCheck": 0.18629009635512025,
+        "DiffWalk": 0.380820167533181,
+        "Education": 1.0,
+        "Fruits": 0.47941214002150595,
+        "GenHlth": 1.0,
+        "HeartDiseaseorAttack": 0.3078376195334157,
+        "HighBP": 0.4950757517794625,
+        "HighChol": 0.4925484747717732,
+        "HvyAlcoholConsump": 0.21794494717703364,
+        "Income": 1.0,
+        "MentHlth": 1.0,
+        "NoDocbcCost": 0.2773878151613729,
+        "PhysActivity": 0.4270831300812524,
+        "PhysHlth": 0.9999999999999998,
+        "Sex": 0.4989749492710031,
+        "Smoker": 0.49749371855331004,
+        "Stroke": 0.19595917942265426,
+        "Veggies": 0.3907121702737195
+      }
+    },
+    "role_counts": {
+      "calibration": {
+        "client_01": 22,
+        "client_02": 31,
+        "client_03": 82,
+        "client_04": 17,
+        "client_05": 16,
+        "client_06": 161,
+        "client_07": 53,
+        "client_08": 49,
+        "client_09": 45,
+        "client_10": 24
+      },
+      "protected": {
+        "client_01": 267,
+        "client_02": 478,
+        "client_03": 1398,
+        "client_04": 292,
+        "client_05": 271,
+        "client_06": 1872,
+        "client_07": 824,
+        "client_08": 707,
+        "client_09": 540,
+        "client_10": 351
+      },
+      "reference_pool": {
+        "client_01": 22,
+        "client_02": 30,
+        "client_03": 100,
+        "client_04": 19,
+        "client_05": 18,
+        "client_06": 134,
+        "client_07": 55,
+        "client_08": 53,
+        "client_09": 41,
+        "client_10": 28
+      },
+      "test": {
+        "client_01": 82,
+        "client_02": 149,
+        "client_03": 404,
+        "client_04": 68,
+        "client_05": 81,
+        "client_06": 557,
+        "client_07": 221,
+        "client_08": 191,
+        "client_09": 149,
+        "client_10": 98
+      }
+    },
+    "sites": [
+      "client_01",
+      "client_02",
+      "client_03",
+      "client_04",
+      "client_05",
+      "client_06",
+      "client_07",
+      "client_08",
+      "client_09",
+      "client_10"
+    ],
+    "source": "C:\\Users\\LENOVO\\Desktop\\FINAL YEAR\\data\\processed\\cdc_kappa100_ready.csv",
+    "source_sha256": "32f7922bf564cd8dea96ccd8f9591b82b410b8c6e0236104f84e8bac933ace09"
+  },
+  "evaluation_note": "Independent trajectories and reference draw seeds, not independent private patient populations. Exploratory only; do not rewrite Gate 2 or use confirmatory seeds.",
+  "model": "logreg",
+  "privacy_note": "Experimental per-run accountants only. Clip-only has no DP guarantee. Distinct noise streams; private seed records excluded from evidence. Repeated releases compose; prior experiments, reference preprocessing and secure RNG are not certified here.",
+  "profile": "standard",
+  "selection_rule": "Fit clean baseline trajectories, choose k on development baseline score replay against baseline recall, then validate actual candidate on development. Freeze before evaluation; no evaluation tuning. Report matched only if actual dev and paired evaluation recall gaps <= 0.05.",
+  "settings": {
+    "accountant": "rdp",
+    "batch": 8,
+    "clip": 1.0,
+    "delta": 1e-05,
+    "ema_beta": 0.8,
+    "epochs": 1,
+    "lr": 0.01,
+    "poisson": true,
+    "recall_tolerance": 0.05,
+    "threads": 1
+  },
+  "source_hashes": {
+    "baselines\\Failure_Correction\\correction.py": "40688428d731018978a0ebdea6ddc734cd27f86f52b95f52a93f07dc71c71f47",
+    "baselines\\Failure_Correction\\research_protocol.py": "0b628976c2e04845b015ca73ffd44439e4a45dc362343799095965c2a18f3452",
+    "baselines\\Failure_Correction\\run_research.py": "9237fba8981f0ac7280afaee062af1be437e77a96a0bc3a2a7c6baf3857eb54a",
+    "baselines\\aggregators.py": "c07abf2e25080bdfc4526b7fc831db84df85ec35156877369524edae9c915c3d",
+    "baselines\\attacks.py": "6f78347c04768f0aa0871b6262f8132d4fb2964d08dab16590f3a9212bf5d575",
+    "baselines\\dp_pilot.py": "0fa71beaf874c34039e42d4ef9ab075c877ffcd9be93159dbced2e8d947f4856",
+    "baselines\\fl_common.py": "0bc8cbdc64554489ec32a162715b4742d415a515fad872e0156c9332e23616ed"
+  },
+  "stage": "e5",
+  "versions": {
+    "numpy": "2.5.5",
+    "opacus": "1.6.0",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "torch": "2.16.0"
+  }
+}

@@ -1,0 +1,9 @@
+phase,mix,draw,seed,sick,size,reference_hash,site_counts
+calibration,R1,0,701,16,24,d3be85462e3754aae59251bc601dd2815a4aef18350fe183e0079deac37334cf,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+development,R1,0,711,16,24,630ccb68c662851afb541ed9cf111392329521e4a2eaad03007dfa9821022bff,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+dev_validation,R1,0,711,16,24,630ccb68c662851afb541ed9cf111392329521e4a2eaad03007dfa9821022bff,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+calibration,R3,0,701,16,24,fbd31c542af0d724b8708e5562bfd40c97c13061f295c720ab210e89d9ac463f,"{""cleveland"": 18, ""hungary"": 2, ""switzerland"": 2, ""va"": 2}"
+development,R3,0,711,16,24,c93e40114ddb698ae07a10c9d30dbe280181cf816001870dfa19ec9e65d44ac6,"{""cleveland"": 18, ""hungary"": 2, ""switzerland"": 2, ""va"": 2}"
+dev_validation,R3,0,711,16,24,c93e40114ddb698ae07a10c9d30dbe280181cf816001870dfa19ec9e65d44ac6,"{""cleveland"": 18, ""hungary"": 2, ""switzerland"": 2, ""va"": 2}"
+evaluation,R1,0,301,16,24,8ff4dc3756bd9073cda720cb402ed67e6d410e2f572e086ef110b69ebd94be12,"{""cleveland"": 6, ""hungary"": 6, ""switzerland"": 6, ""va"": 6}"
+evaluation,R3,0,301,16,24,5fdf6f4e1dbf7b5ac2d9598aa96e27b7a16b5d9e4aec2c0fe3f3ed28afe51ebb,"{""cleveland"": 18, ""hungary"": 2, ""switzerland"": 2, ""va"": 2}"

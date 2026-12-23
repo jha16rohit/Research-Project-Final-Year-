@@ -1,0 +1,54 @@
+[
+  {
+    "attempt_id": "t18-calibration-1a4eff7b554445c38bd9f307-e8273b2cccf7",
+    "dp": "eps4",
+    "epsilon_spent": 3.9974609363342664,
+    "honest": true,
+    "nominal_delta": 1e-05,
+    "nominal_epsilon": 4.0,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "calibration",
+    "run_id": "t18-calibration-1a4eff7b554445c38bd9f307",
+    "site": "cleveland",
+    "status": "completed"
+  },
+  {
+    "attempt_id": "t18-calibration-1a4eff7b554445c38bd9f307-e8273b2cccf7",
+    "dp": "eps4",
+    "epsilon_spent": 3.9918338979313077,
+    "honest": true,
+    "nominal_delta": 1e-05,
+    "nominal_epsilon": 4.0,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "calibration",
+    "run_id": "t18-calibration-1a4eff7b554445c38bd9f307",
+    "site": "hungary",
+    "status": "completed"
+  },
+  {
+    "attempt_id": "t18-calibration-1a4eff7b554445c38bd9f307-e8273b2cccf7",
+    "dp": "eps4",
+    "epsilon_spent": 3.9951665148525977,
+    "honest": true,
+    "nominal_delta": 1e-05,
+    "nominal_epsilon": 4.0,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "calibration",
+    "run_id": "t18-calibration-1a4eff7b554445c38bd9f307",
+    "site": "switzerland",
+    "status": "completed"
+  },
+  {
+    "attempt_id": "t18-calibration-1a4eff7b554445c38bd9f307-e8273b2cccf7",
+    "dp": "eps4",
+    "epsilon_spent": 3.9944684506769756,
+    "honest": true,
+    "nominal_delta": 1e-05,
+    "nominal_epsilon": 4.0,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "calibration",
+    "run_id": "t18-calibration-1a4eff7b554445c38bd9f307",
+    "site": "va",
+    "status": "completed"
+  }
+]

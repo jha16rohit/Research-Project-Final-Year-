@@ -1,6 +1,7 @@
 import pandas as pd
 from pathlib import Path
-RAW = Path(r"C:\Users\LENOVO\Desktop\FINAL YEAR\raw\heart")
+RAW = Path(__file__).resolve().parent.parent / "raw" / "heart"
+
 cols = ["age","sex","cp","trestbps","chol","fbs","restecg","thalach",
         "exang","oldpeak","slope","ca","thal","target"]
 keep = ["age","sex","cp","trestbps","chol","fbs","restecg","thalach","exang","oldpeak"]

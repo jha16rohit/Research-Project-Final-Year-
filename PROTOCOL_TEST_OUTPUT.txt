@@ -1,0 +1,35 @@
+PASS: exact reference counts and prevalence R1
+PASS: deterministic reference draw R1
+PASS: exact reference counts and prevalence R3
+PASS: deterministic reference draw R3
+PASS: stage reference seeds differ
+PASS: invalid rows explicitly excluded after chronological EMA
+PASS: noise-aware calibration finite
+PASS: dev proxy candidate truthfully labels recall matching
+PASS: zero-threshold original does not tune k
+PASS: main FRR excludes Swiss and attacker
+PASS: resume refuses changed manifest
+PASS: JSON stores unavailable as null
+PASS: CDC role/label preservation alpha 1.0
+PASS: CDC exact requested alpha 1.0
+PASS: CDC matched prevalence reference draws alpha 1.0
+PASS: CDC role/label preservation alpha 0.3
+PASS: CDC exact requested alpha 0.3
+PASS: CDC matched prevalence reference draws alpha 0.3
+PASS: CDC alpha partitions distinct
+PASS: frozen CDC client and role assignments unchanged
+PASS: frozen CDC row IDs and labels unchanged
+PASS: frozen CDC reference design reused
+PASS: frozen CDC reports declared alpha without resampling
+PASS: duplicate row ID rejected
+PASS: actual loader reuses frozen CDC source
+PASS: CDC scaling fits reference pool only
+PASS: prepared alpha file cannot be accidentally repartitioned
+PASS: T18 expected run count
+PASS: prespecified CDC standard scope
+PASS: unmatched real recall gap never labeled matched
+PASS: match requires both development and paired evaluation
+PASS: pair mismatch rejected
+PASS: mock orchestration schedules exact distinct pilot runs
+PASS: all selections frozen before evaluation
+34 protocol checks passed (no FL training).
