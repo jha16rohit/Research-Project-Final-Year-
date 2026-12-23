@@ -31,3 +31,7 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+**/.repair_worker.lock
+**/private_noise_seeds/
+.venv/
+**/__pycache__/

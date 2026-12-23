@@ -1,0 +1,11 @@
+run_id,stage,phase,dataset,model,mix,draw,seed,dp,family,method,attack,attacker,site,role,n_train,sigma,epsilon_spent,honest,rejection_rate,attenuation,n_test,n_neg,f1,recall,acc,auc,bal_acc,lazy_f1
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_01,not_evaluated,267,0.0,,True,0.0,3.795071434738415,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_02,not_evaluated,478,0.0,,True,0.06,1.044546183258025,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_03,not_evaluated,1398,0.0,,True,0.0,0.6818643256549466,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_04,not_evaluated,292,0.0,,True,0.52,0.5466036702528758,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_05,not_evaluated,271,0.0,,True,0.88,0.05815980427493109,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_06,not_evaluated,1872,0.0,,True,0.0,0.5414625939238646,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_07,not_evaluated,824,0.0,,True,0.0,1.2266406708784146,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_08,not_evaluated,707,0.0,,True,0.1,0.609194638772409,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_09,not_evaluated,540,0.0,,True,0.0,1.5598853450091514,,,,,,,,
+e5-calibration-dda6a259116136f5faf27718,e5,calibration,cdc_alpha_1,logreg,R1,0,701,clip,fltrust,baseline,none,none,client_10,not_evaluated,351,0.0,,True,0.0,3.0239269539692963,,,,,,,,

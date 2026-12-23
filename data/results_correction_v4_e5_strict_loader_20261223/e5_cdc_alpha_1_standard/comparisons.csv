@@ -1,0 +1,3 @@
+mix,dp,family,method,pairs,baseline_recall,candidate_recall,recall_gap,dev_actual_match,evaluation_match,matched_comparison,baseline_frr,candidate_frr,frr_difference,main_frr_difference,worst_f1_difference
+R1,clip,fltrust,both_ema,4,0.94,1.0,0.06000000000000005,True,False,False,0.21444444444444444,0.28444444444444444,0.07,0.07,0.0
+R1,clip,zeno,both_ema,4,0.52,0.615,0.09499999999999997,True,False,False,0.05333333333333334,0.0022222222222222222,-0.051111111111111114,-0.051111111111111114,0.0
