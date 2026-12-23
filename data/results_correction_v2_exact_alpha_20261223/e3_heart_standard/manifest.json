@@ -1,0 +1,181 @@
+{
+  "config": {
+    "attacks": [
+      [
+        "none",
+        "none"
+      ],
+      [
+        "A1",
+        "cleveland"
+      ],
+      [
+        "A1",
+        "hungary"
+      ],
+      [
+        "A1",
+        "switzerland"
+      ],
+      [
+        "A1",
+        "va"
+      ],
+      [
+        "A2",
+        "cleveland"
+      ],
+      [
+        "A2",
+        "hungary"
+      ],
+      [
+        "A2",
+        "switzerland"
+      ],
+      [
+        "A2",
+        "va"
+      ]
+    ],
+    "burn_in": 10,
+    "cal_seeds": [
+      701,
+      702
+    ],
+    "dev_seeds": [
+      711
+    ],
+    "dp_conditions": {
+      "clip": null,
+      "eps4": 4.0
+    },
+    "draws": 1,
+    "emas": [
+      true
+    ],
+    "eval_seeds": [
+      11,
+      22,
+      33
+    ],
+    "mix_names": [
+      "R1",
+      "R3"
+    ],
+    "reference_seeds": {
+      "calibration": 701,
+      "development": 711,
+      "evaluation": 301
+    },
+    "rounds": 50,
+    "variants": [
+      "both"
+    ]
+  },
+  "dataset": {
+    "dataset": "heart",
+    "features": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak",
+      "sex",
+      "fbs",
+      "exang",
+      "cp_1",
+      "cp_2",
+      "cp_3",
+      "cp_4",
+      "restecg_0",
+      "restecg_1",
+      "restecg_2"
+    ],
+    "matched_sick": 16,
+    "mixes": {
+      "R1": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "R3": [
+        18,
+        2,
+        2,
+        2
+      ]
+    },
+    "partition": "existing frozen hospital split",
+    "role_counts": {
+      "calibration": {
+        "cleveland": 20,
+        "hungary": 18,
+        "switzerland": 3,
+        "va": 8
+      },
+      "protected": {
+        "cleveland": 139,
+        "hungary": 120,
+        "switzerland": 21,
+        "va": 60
+      },
+      "reference_pool": {
+        "cleveland": 40,
+        "hungary": 34,
+        "switzerland": 6,
+        "va": 17
+      },
+      "test": {
+        "cleveland": 104,
+        "hungary": 89,
+        "switzerland": 16,
+        "va": 45
+      }
+    },
+    "scaler_sha256": "b9a4166211e314d05a3c90ec60084ea847af88632624fd76c71ea4925c346a97",
+    "sites": [
+      "cleveland",
+      "hungary",
+      "switzerland",
+      "va"
+    ],
+    "source": "C:\\Users\\LENOVO\\Desktop\\FINAL YEAR\\data\\processed\\heart_ready.csv",
+    "source_sha256": "8f1681c51f7df2cfa6a9b3dc640e2631790ab2ad8f075c937c80d7bb6d436d7e"
+  },
+  "evaluation_note": "Independent trajectories and reference draw seeds, not independent private patient populations. Exploratory only; do not rewrite Gate 2 or use confirmatory seeds.",
+  "model": "mlp",
+  "privacy_note": "Experimental per-run accountants only. Clip-only has no DP guarantee. Distinct noise streams; private seed records excluded from evidence. Repeated releases compose; prior experiments, reference preprocessing and secure RNG are not certified here.",
+  "profile": "standard",
+  "selection_rule": "Fit clean baseline trajectories, choose k on development baseline score replay against baseline recall, then validate actual candidate on development. Freeze before evaluation; no evaluation tuning. Report matched only if actual dev and paired evaluation recall gaps <= 0.05.",
+  "settings": {
+    "accountant": "rdp",
+    "batch": 8,
+    "clip": 1.0,
+    "delta": 1e-05,
+    "ema_beta": 0.8,
+    "epochs": 1,
+    "lr": 0.01,
+    "poisson": true,
+    "recall_tolerance": 0.05,
+    "threads": 1
+  },
+  "source_hashes": {
+    "baselines\\Failure_Correction\\correction.py": "40688428d731018978a0ebdea6ddc734cd27f86f52b95f52a93f07dc71c71f47",
+    "baselines\\Failure_Correction\\research_protocol.py": "0b628976c2e04845b015ca73ffd44439e4a45dc362343799095965c2a18f3452",
+    "baselines\\Failure_Correction\\run_research.py": "9237fba8981f0ac7280afaee062af1be437e77a96a0bc3a2a7c6baf3857eb54a",
+    "baselines\\aggregators.py": "c07abf2e25080bdfc4526b7fc831db84df85ec35156877369524edae9c915c3d",
+    "baselines\\attacks.py": "6f78347c04768f0aa0871b6262f8132d4fb2964d08dab16590f3a9212bf5d575",
+    "baselines\\dp_pilot.py": "0fa71beaf874c34039e42d4ef9ab075c877ffcd9be93159dbced2e8d947f4856",
+    "baselines\\fl_common.py": "0bc8cbdc64554489ec32a162715b4742d415a515fad872e0156c9332e23616ed"
+  },
+  "stage": "e3",
+  "versions": {
+    "numpy": "2.5.5",
+    "opacus": "1.6.0",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "torch": "2.16.0"
+  }
+}

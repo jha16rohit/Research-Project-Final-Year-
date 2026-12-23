@@ -1,0 +1,54 @@
+[
+  {
+    "attempt_id": "e3-development-5fe8d431d8f547215dca0f2a-f0114e2955a6",
+    "dp": "clip",
+    "epsilon_spent": null,
+    "honest": true,
+    "nominal_delta": null,
+    "nominal_epsilon": null,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "development",
+    "run_id": "e3-development-5fe8d431d8f547215dca0f2a",
+    "site": "cleveland",
+    "status": "completed"
+  },
+  {
+    "attempt_id": "e3-development-5fe8d431d8f547215dca0f2a-f0114e2955a6",
+    "dp": "clip",
+    "epsilon_spent": null,
+    "honest": true,
+    "nominal_delta": null,
+    "nominal_epsilon": null,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "development",
+    "run_id": "e3-development-5fe8d431d8f547215dca0f2a",
+    "site": "hungary",
+    "status": "completed"
+  },
+  {
+    "attempt_id": "e3-development-5fe8d431d8f547215dca0f2a-f0114e2955a6",
+    "dp": "clip",
+    "epsilon_spent": null,
+    "honest": true,
+    "nominal_delta": null,
+    "nominal_epsilon": null,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "development",
+    "run_id": "e3-development-5fe8d431d8f547215dca0f2a",
+    "site": "switzerland",
+    "status": "completed"
+  },
+  {
+    "attempt_id": "e3-development-5fe8d431d8f547215dca0f2a-f0114e2955a6",
+    "dp": "clip",
+    "epsilon_spent": null,
+    "honest": false,
+    "nominal_delta": null,
+    "nominal_epsilon": null,
+    "note": "Attempt reservation; clip has no finite guarantee.",
+    "phase": "development",
+    "run_id": "e3-development-5fe8d431d8f547215dca0f2a",
+    "site": "va",
+    "status": "completed"
+  }
+]

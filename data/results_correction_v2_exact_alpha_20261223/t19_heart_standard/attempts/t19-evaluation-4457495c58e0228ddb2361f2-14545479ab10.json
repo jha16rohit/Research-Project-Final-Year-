@@ -10,7 +10,7 @@
     "phase": "evaluation",
     "run_id": "t19-evaluation-4457495c58e0228ddb2361f2",
     "site": "cleveland",
-    "status": "started"
+    "status": "completed"
   },
   {
     "attempt_id": "t19-evaluation-4457495c58e0228ddb2361f2-14545479ab10",
@@ -23,7 +23,7 @@
     "phase": "evaluation",
     "run_id": "t19-evaluation-4457495c58e0228ddb2361f2",
     "site": "hungary",
-    "status": "started"
+    "status": "completed"
   },
   {
     "attempt_id": "t19-evaluation-4457495c58e0228ddb2361f2-14545479ab10",
@@ -36,7 +36,7 @@
     "phase": "evaluation",
     "run_id": "t19-evaluation-4457495c58e0228ddb2361f2",
     "site": "switzerland",
-    "status": "started"
+    "status": "completed"
   },
   {
     "attempt_id": "t19-evaluation-4457495c58e0228ddb2361f2-14545479ab10",
@@ -49,6 +49,6 @@
     "phase": "evaluation",
     "run_id": "t19-evaluation-4457495c58e0228ddb2361f2",
     "site": "va",
-    "status": "started"
+    "status": "completed"
   }
 ]

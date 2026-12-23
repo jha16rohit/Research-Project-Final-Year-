@@ -1,0 +1,30 @@
+{
+  "cleveland": {
+    "attempts": 490,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0018200000000000002,
+    "nominal_eps4_sum": 728.0
+  },
+  "hungary": {
+    "attempts": 490,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0018200000000000002,
+    "nominal_eps4_sum": 728.0
+  },
+  "switzerland": {
+    "attempts": 490,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0018200000000000002,
+    "nominal_eps4_sum": 728.0
+  },
+  "va": {
+    "attempts": 490,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0018200000000000002,
+    "nominal_eps4_sum": 728.0
+  }
+}
