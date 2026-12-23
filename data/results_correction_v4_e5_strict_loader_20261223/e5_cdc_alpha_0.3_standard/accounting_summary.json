@@ -1,0 +1,72 @@
+{
+  "client_01": {
+    "attempts": 192,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0009600000000000001,
+    "nominal_eps4_sum": 384.0
+  },
+  "client_02": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_03": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_04": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_05": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_06": {
+    "attempts": 192,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0009600000000000001,
+    "nominal_eps4_sum": 384.0
+  },
+  "client_07": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_08": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_09": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  },
+  "client_10": {
+    "attempts": 320,
+    "clip_only_present": true,
+    "joint_finite_guarantee_claimed": false,
+    "nominal_eps4_delta_sum": 0.0016,
+    "nominal_eps4_sum": 640.0
+  }
+}

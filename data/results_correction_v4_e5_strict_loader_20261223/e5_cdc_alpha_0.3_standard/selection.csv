@@ -1,0 +1,9 @@
+mix,dp,family,method,variant,ema,k,clean_fit_k,calibration_rows,excluded_rows,burn_in,target_clean_frr,baseline_dev_recall,proxy_recall,proxy_frr,proxy_match,dev_actual_recall,dev_actual_frr,dev_actual_match
+R1,clip,fltrust,both_ema,both,True,2.9778131952919913,1.5250792867953629,160,0,10,0.05,1.0,1.0,0.0,True,1.0,0.05888888888888889,True
+R1,eps4,fltrust,both_ema,both,True,3.0230138387859244,1.5250792867953629,160,0,10,0.05,0.995,1.0,0.0,True,1.0,0.005,True
+R1,clip,zeno,both_ema,both,True,33.08814720888401,1.435536024513156,160,0,10,0.05,0.315,0.3,0.0,True,0.3,0.0,True
+R1,eps4,zeno,both_ema,both,True,34.08796761095519,1.435536024513156,160,0,10,0.05,0.325,0.3,0.0,True,0.305,0.0,True
+R3,clip,fltrust,both_ema,both,True,2.492841731792695,1.5382461773068534,160,0,10,0.05,0.995,1.0,0.0,True,1.0,0.043333333333333335,True
+R3,eps4,fltrust,both_ema,both,True,2.5387645503385166,1.5382461773068534,160,0,10,0.05,1.0,1.0,0.0,True,1.0,0.01,True
+R3,clip,zeno,both_ema,both,True,31.355474134911496,1.364558876301832,160,0,10,0.05,0.29500000000000004,0.3,0.0,True,0.3,0.0,True
+R3,eps4,zeno,both_ema,both,True,32.84643095201167,1.364558876301832,160,0,10,0.05,0.29500000000000004,0.3,0.0,True,0.3,0.0,True

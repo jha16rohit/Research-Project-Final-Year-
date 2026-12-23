@@ -28,7 +28,7 @@ def relocated_dataset(fix, alpha):
     All other original checks (including the entire metadata digest) still run.
     """
     historical = fix.P.load_json(OLD / stage(alpha) / "manifest.json")["dataset"]
-    path = DATA / "processed" / FILES[alpha]
+    path = DATA / "processed" / historical["source"].replace(chr(92), "/").rsplit("/", 1)[-1]
     if not path.is_file():
         raise FileNotFoundError(f"Required frozen partition missing: {path}")
     fix.require(fix.P.file_hash(path) == historical["source_sha256"],
