@@ -1,0 +1,28 @@
+{
+  "comparison_count": 8,
+  "complete": true,
+  "dataset": "cdc_alpha_1",
+  "elapsed_s": 22471.0,
+  "eps4_accountant_failures": [],
+  "eval_count": 240,
+  "expected_comparisons": 8,
+  "expected_count": 320,
+  "matched_comparisons": 4,
+  "model": "logreg",
+  "note": "Execution complete does not imply research hypothesis or privacy guarantee passed; unmatched comparisons remain reported.",
+  "phase_counts": {
+    "calibration": 16,
+    "dev_validation": 32,
+    "development": 32,
+    "evaluation": 240
+  },
+  "planned_phase_counts": {
+    "calibration": 16,
+    "dev_validation": 32,
+    "development": 32,
+    "evaluation": 240
+  },
+  "profile": "standard",
+  "run_count": 320,
+  "stage": "e5"
+}

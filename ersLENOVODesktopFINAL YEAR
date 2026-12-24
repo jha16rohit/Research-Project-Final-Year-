@@ -1,0 +1,159 @@
+[1mdiff --git a/run_e5_single.py b/run_e5_single.py[m
+[1mindex 45ed59c..51e6507 100644[m
+[1m--- a/run_e5_single.py[m
+[1m+++ b/run_e5_single.py[m
+[36m@@ -1,139 +1,139 @@[m
+[31m-"""Resume exactly one V4 E5 alpha on a separate machine, or audit/export both.[m
+[31m-Do not run the same alpha on two computers. Never change historical manifests.[m
+[31m-"""[m
+[31m-from __future__ import annotations[m
+[31m-[m
+[31m-import argparse[m
+[31m-import contextlib[m
+[31m-import json[m
+[31m-from pathlib import Path[m
+[31m-[m
+[31m-ROOT = Path(__file__).resolve().parent[m
+[31m-DATA = ROOT / "data"[m
+[31m-OLD = DATA / "results_correction_v2_exact_alpha_20261223"[m
+[31m-PREVIOUS = DATA / "results_correction_v3_e5_strict_20261223"[m
+[31m-NEW = DATA / "results_correction_v4_e5_strict_loader_20261223"[m
+[31m-ALPHAS = ("1.0", "0.3")[m
+[31m-FILES = {"1.0": "cdc_alpha1p0_ready.csv", "0.3": "cdc_alpha0p3_ready.csv"}[m
+[31m-[m
+[31m-[m
+[31m-def stage(alpha):[m
+[31m-    return f"e5_cdc_alpha_{float(alpha):g}_standard"[m
+[31m-[m
+[31m-[m
+[31m-@contextlib.contextmanager[m
+[31m-def relocated_dataset(fix, alpha):[m
+[31m-    """Permit a relocated project ONLY when file bytes and metadata agree.[m
+[31m-    The manifest retains its historical source string to preserve run IDs.[m
+[31m-    All other original checks (including the entire metadata digest) still run.[m
+[31m-    """[m
+[31m-    historical = fix.P.load_json(OLD / stage(alpha) / "manifest.json")["dataset"][m
+[31m-    path = DATA / "processed" / historical["source"].replace(chr(92), "/").rsplit("/", 1)[-1][m
+[31m-    if not path.is_file():[m
+[31m-        raise FileNotFoundError(f"Required frozen partition missing: {path}")[m
+[31m-    fix.require(fix.P.file_hash(path) == historical["source_sha256"],[m
+[31m-                "Partition bytes changed. Restore the original file; do not regenerate.")[m
+[31m-    loader = fix.R.load_dataset[m
+[31m-[m
+[31m-    def load(a):[m
+[31m-        fix.require(a.stage == "e5" and float(a.cdc_alpha) == float(alpha),[m
+[31m-                    "Unexpected dataset/alpha")[m
+[31m-        original_path = a.cdc_source[m
+[31m-        a.cdc_source = path[m
+[31m-        try:[m
+[31m-            result = loader(a)[m
+[31m-        finally:[m
+[31m-            a.cdc_source = original_path[m
+[31m-        meta = result[-1][m
+[31m-        fix.require(meta["source_sha256"] == historical["source_sha256"],[m
+[31m-                    "Dataset hash changed during load")[m
+[31m-        meta["source"] = historical["source"][m
+[31m-        return result[m
+[31m-[m
+[31m-    fix.R.load_dataset = load[m
+[31m-    try:[m
+[31m-        yield[m
+[31m-    finally:[m
+[31m-        fix.R.load_dataset = loader[m
+[31m-[m
+[31m-[m
+[31m-def check_cache(fix, alpha, item):[m
+[31m-    folder = NEW / stage(alpha)[m
+[31m-    sites = item[3][m
+[31m-    manifest = folder / "manifest.json"[m
+[31m-    paths = sorted((folder / "runs").glob("*.json"))[m
+[31m-    fix.require(len(paths) <= 320, "Too many cached runs; inspect before resuming")[m
+[31m-    if paths:[m
+[31m-        fix.require(manifest.is_file(), "Existing cache has no manifest")[m
+[31m-    completed = set()[m
+[31m-    for p in sorted((folder / "attempts").glob("*.json")):[m
+[31m-        rows = fix.P.load_json(p)[m
+[31m-        if rows and all(r["status"] == "completed" for r in rows):[m
+[31m-            fix.require(len(rows) == len(sites) and {r["site"] for r in rows} == set(sites)[m
+[31m-                        and len({r["run_id"] for r in rows}) == 1,[m
+[31m-                        f"Invalid completed ledger: {p.name}")[m
+[31m-            completed.add(rows[0]["run_id"])[m
+[31m-    for p in paths:[m
+[31m-        fix.valid_run(fix.P.load_json(p), p.stem, sites, strict=True)[m
+[31m-        fix.require(p.stem in completed,[m
+[31m-                    f"Cached run lacks completed ledger: {p.name}. Preserve it and reconcile before resuming.")[m
+[31m-    print(f"Validated cache: {len(paths)}/320; up to {320-len(paths)} runs remaining.", flush=True)[m
+[31m-[m
+[31m-[m
+[31m-def main():[m
+[31m-    ap = argparse.ArgumentParser(description=__doc__)[m
+[31m-    ap.add_argument("--alpha", choices=ALPHAS)[m
+[31m-    mode = ap.add_mutually_exclusive_group(required=True)[m
+[31m-    mode.add_argument("--check", action="store_true")[m
+[31m-    mode.add_argument("--run", action="store_true")[m
+[31m-    mode.add_argument("--finalize", action="store_true")[m
+[31m-    a = ap.parse_args()[m
+[31m-    if a.finalize and a.alpha is not None:[m
+[31m-        ap.error("--finalize audits both alphas; omit --alpha")[m
+[31m-    if not a.finalize and a.alpha is None:[m
+[31m-        ap.error("--alpha is required for --check or --run")[m
+[31m-[m
+[31m-    import repair_e5_privacy_v2 as fix[m
+[31m-[m
+[31m-    fix.require(Path.cwd().resolve() == ROOT and fix.ROOT == ROOT,[m
+[31m-                "Run from the project root containing the original repair script.")[m
+[31m-    fix.require(fix.OLD_NAME == OLD.name and fix.NEW_NAME == NEW.name and[m
+[31m-                fix.PREVIOUS_REPAIR_NAME == PREVIOUS.name, "Unexpected repair roots")[m
+[31m-    fix.require(OLD.is_dir(), "Historical V2 data missing. Do not start from scratch.")[m
+[31m-[m
+[31m-    # Across devices each machine has its own clone and local root lock.[m
+[31m-    # One alpha per machine; do not launch the original two-alpha runner.[m
+[31m-    with fix.lock(NEW):[m
+[31m-        if a.finalize:[m
+[31m-            folders, reports, lineages = [], [], [][m
+[31m-            for alpha in ALPHAS:[m
+[31m-                folder = NEW / stage(alpha)[m
+[31m-                report, lineage = fix.full_audit(folder)[m
+[31m-                folders.append(folder)[m
+[31m-                reports.append(report)[m
+[31m-                lineages.append(lineage)[m
+[31m-                print(json.dumps(report), flush=True)[m
+[31m-            fix.export(OLD, NEW, PREVIOUS, folders, reports, lineages)[m
+[31m-            print("ALL FIVE STAGES VERIFIED; no training was executed.", flush=True)[m
+[31m-            return[m
+[31m-        versions = fix.R.backend()[m
+[31m-        with relocated_dataset(fix, a.alpha):[m
+[31m-            item = fix.prepare(OLD, NEW, float(a.alpha), versions)[m
+[31m-        check_cache(fix, a.alpha, item)[m
+[31m-        print(f"ALPHA {a.alpha} PREFLIGHT PASSED; no protected training executed.", flush=True)[m
+[31m-        if a.check:[m
+[31m-            return[m
+[31m-        for name in ("t18_heart_pilot", "t19_heart_standard", "e3_heart_standard"):[m
+[31m-            fix.V.audit(OLD / name)[m
+[31m-        fix.R.torch.set_num_threads(item[0].threads)[m
+[31m-        fix.R.PrivateClient = fix.StrictPrivateClient[m
+[31m-        exp = fix.CorrectedExperiment(item, versions)[m
+[31m-        fix.require(exp.p == NEW / stage(a.alpha), "Unexpected output path")[m
+[31m-        exp.execute()[m
+[31m-        report, _ = fix.full_audit(exp.p)[m
+[31m-        print(f"ALPHA {a.alpha} VERIFIED:", json.dumps(report), flush=True)[m
+[31m-        print("Run --finalize on the main device only after both alpha directories are reconciled.", flush=True)[m
+[31m-[m
+[31m-[m
+[31m-if __name__ == "__main__":[m
+[31m-    main()[m
+[32m+[m[32m"""Resume exactly one V4 E5 alpha on a separate machine, or audit/export both.[m[41m[m
+[32m+[m[32mDo not run the same alpha on two computers. Never change historical manifests.[m[41m[m
+[32m+[m[32m"""[m[41m[m
+[32m+[m[32mfrom __future__ import annotations[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32mimport argparse[m[41m[m
+[32m+[m[32mimport contextlib[m[41m[m
+[32m+[m[32mimport json[m[41m[m
+[32m+[m[32mfrom pathlib import Path[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32mROOT = Path(__file__).resolve().parent[m[41m[m
+[32m+[m[32mDATA = ROOT / "data"[m[41m[m
+[32m+[m[32mOLD = DATA / "results_correction_v2_exact_alpha_20261223"[m[41m[m
+[32m+[m[32mPREVIOUS = DATA / "results_correction_v3_e5_strict_20261223"[m[41m[m
+[32m+[
